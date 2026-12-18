@@ -2,6 +2,10 @@ name: Publish the API's current download files as the Latest release
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish, e.g. v2.2 (must be the one the API serves)"
+        required: true
 
 permissions:
   contents: write
@@ -19,6 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python publish.py
+      - run: python publish.py "$VERSION"
         env:
+          VERSION: ${{ inputs.version }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
